@@ -31,3 +31,47 @@ body {
     height: auto;
     border-radius: 12px;
 }
+
+/* Navigation links */
+.page-intro a {
+    display: inline-block;
+    margin: 6px 12px 6px 0;
+    padding: 8px 14px;
+    background-color: #174c6b;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.page-intro a:hover {
+    background-color: #286589;
+    text-decoration: underline;
+}
+
+/* Custom div positioning */
+.page-intro {
+    position: relative;
+}
+
+.stops {
+    position: relative;
+}
+
+.photo-block {
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Improve mobile layout */
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .page-intro a {
+        display: block;
+        text-align: center;
+        margin: 10px 0;
+    }
+}
