@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porto Half-Day Planner</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f5f1e8;
+            color: #243347;
+            font: 1rem/1.6 system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 680px;
+            margin: auto;
+            padding: 32px 20px;
+        }
+
+        a { color: #17476a; }
+        h1 { margin-bottom: 4px; line-height: 1.2; }
+        h2 { margin-top: 0; }
+
+        form, #result {
+            margin-top: 24px;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ded8ca;
+            border-radius: 14px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+            gap: 16px;
+        }
+
+        label { display: block; font-weight: 600; }
+        select, button { font: inherit; }
+
+        select {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 4px;
+            padding: 8px;
+            border: 1px solid #687789;
+            border-radius: 6px;
+            background: white;
+            color: inherit;
+        }
+
+        button {
+            grid-column: 1 / -1;
+            justify-self: start;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #17476a;
+            color: white;
+            cursor: pointer;
+        }
+
+        li + li { margin-top: 14px; }
+        li p { margin: 4px 0 0; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="scratch.html">Back to My Guide to Porto</a>
+        <h1>Porto Half-Day Planner</h1>
+        <p>Choose your time and what you want to explore. Check off each stop as you go.</p>
+
+        <form id="planner">
+            <label for="time">
+                How much time do you have?
+                <select id="time">
+                    <option value="60">1 hour</option>
+                    <option value="120" selected>2 hours</option>
+                    <option value="180">3 hours</option>
+                </select>
+            </label>
+            <label for="interest">
+                What sounds best?
+                <select id="interest">
+                    <option value="views">River views and photos</option>
+                    <option value="history">Tiles and architecture</option>
+                    <option value="food">Food and market stops</option>
+                </select>
+            </label>
+            <button type="submit">Build my route</button>
+        </form>
+
+        <section id="result" hidden aria-labelledby="route-title">
+            <h2 id="route-title"></h2>
+            <p id="summary" aria-live="polite"></p>
+            <ol id="stops"></ol>
+            <p id="progress" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script>
+        const routes = {
+            views: {
+                title: "The Douro in Photos",
+                stops: [
+                    ["Ribeira", 35, "Walk along the river and photograph the boats and waterfront."],
+                    ["Dom Luís I Bridge", 30, "Cross toward Vila Nova de Gaia and look back toward Porto."],
+                    ["Jardim do Morro", 35, "Take a break and frame a skyline photo from the Gaia side."]
+                ]
+            },
+            history: {
+                title: "Tiles and Old Porto",
+                stops: [
+                    ["São Bento Station", 25, "Look closely at the blue-and-white tile panels in the entrance hall."],
+                    ["Porto Cathedral", 40, "Explore the cathedral square and look out over the rooftops."],
+                    ["Clérigos Church", 45, "Look at the church and tower, then explore the surrounding streets."]
+                ]
+            },
+            food: {
+                title: "A Taste of Porto",
+                stops: [
+                    ["Mercado do Bolhão", 35, "Browse the market stalls and pick a snack that looks good."],
+                    ["Rua de Santa Catarina", 35, "Stop for a pastry and explore the surrounding streets."],
+                    ["Praça dos Poveiros", 45, "Take a longer meal break and try a local dish."]
+                ]
+            }
+        };
+
+        const form = document.querySelector("#planner");
+        const result = document.querySelector("#result");
+        const stopList = document.querySelector("#stops");
+        const progress = document.querySelector("#progress");
+
+        function updateProgress() {
+            const completed = stopList.querySelectorAll("input:checked").length;
+            progress.textContent = `${completed} of ${stopList.children.length} stops complete`;
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const budget = Number(document.querySelector("#time").value);
+            const route = routes[document.querySelector("#interest").value];
+            const travelBuffer = 15;
+            let minutesUsed = 0;
+            stopList.replaceChildren();
+
+            for (const [place, duration, activity] of route.stops) {
+                const travel = stopList.children.length ? travelBuffer : 0;
+                if (minutesUsed + travel + duration > budget) break;
+                minutesUsed += travel + duration;
+
+                const item = document.createElement("li");
+                item.innerHTML = `
+                    <label><input type="checkbox"> ${place} · ${duration} min</label>
+                    <p>${activity}</p>
+                `;
+                stopList.append(item);
+            }
+
+            document.querySelector("#route-title").textContent = route.title;
+            document.querySelector("#summary").textContent =
+                `About ${minutesUsed} minutes, including time between stops. ` +
+                `${budget - minutesUsed} minutes left in your schedule.`;
+            result.hidden = false;
+            updateProgress();
+        });
+
+        stopList.addEventListener("change", updateProgress);
+    </script>
+</body>
+</html>
