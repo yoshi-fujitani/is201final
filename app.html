@@ -97,6 +97,147 @@
             <ol id="stops"></ol>
             <p id="progress" aria-live="polite"></p>
         </section>
+    <section style="background:white; padding:24px;
+border-radius:14px; margin-top:24px;">
+
+<h2>Yoshiya's Local Tips</h2>
+
+<h3>🍽️ My Favorite Food</h3>
+<p>
+My favorite dish in Porto is Francesinha.
+I especially recommend Dogue do Marquês,
+located near Marquês metro station.
+</p>
+
+<h3>🚇 Getting Around</h3>
+<p>
+The metro is one of the most convenient
+ways to explore Porto. The area around
+São Bento Station is my favorite place
+to start exploring the city.
+</p>
+
+<h3>🛍️ Souvenir Shopping</h3>
+<p>
+From my experience, some small Indian shops
+around São Bento offer reasonably priced
+souvenirs. Compare prices before buying.
+</p>
+
+</section>
+
+<section style="background:white; padding:24px;
+border-radius:14px; margin-top:24px;">
+
+<h2>Learn Portuguese with Yoshiya</h2>
+
+<p>Click each phrase to reveal its meaning.</p>
+
+<details>
+<summary style="cursor:pointer; padding:12px;
+background:#e6f1f5; margin:8px 0;
+border-radius:8px;">
+Obrigado / Obrigada
+</summary>
+<p>Thank you. Men typically say Obrigado,
+and women say Obrigada.</p>
+</details>
+
+<details>
+<summary style="cursor:pointer; padding:12px;
+background:#e6f1f5; margin:8px 0;
+border-radius:8px;">
+Tudo bem?
+</summary>
+<p>How are you? A friendly way to
+start a conversation.</p>
+</details>
+
+<details>
+<summary style="cursor:pointer; padding:12px;
+background:#e6f1f5; margin:8px 0;
+border-radius:8px;">
+Tchau!
+</summary>
+<p>Bye! A casual way to say goodbye.</p>
+</details>
+
+</section>
+
+<section style="background:white; padding:24px;
+border-radius:14px; margin-top:24px;">
+
+<h2>Travel Budget Calculator</h2>
+
+<p>Enter your estimated expenses in euros.</p>
+
+<label>Transportation (€)
+<input class="expense" type="number"
+min="0" step="0.01" placeholder="0.00">
+</label>
+
+<label>Food (€)
+<input class="expense" type="number"
+min="0" step="0.01" placeholder="0.00">
+</label>
+
+<label>Souvenirs (€)
+<input class="expense" type="number"
+min="0" step="0.01" placeholder="0.00">
+</label>
+
+<label>Other expenses (€)
+<input class="expense" type="number"
+min="0" step="0.01" placeholder="0.00">
+</label>
+
+<h3 id="totalCost" aria-live="polite">
+Estimated Total: €0.00
+</h3>
+
+<button type="button" id="clearBudget">
+Reset Budget
+</button>
+
+</section>
+
+<script>
+const expenses = document.querySelectorAll(".expense");
+
+expenses.forEach(input => {
+    input.style.cssText =
+    "display:block;width:100%;box-sizing:border-box;" +
+    "padding:10px;margin:6px 0 16px;" +
+    "border:1px solid #687789;border-radius:8px;" +
+    "font-size:16px;";
+
+    input.addEventListener("input", calculateBudget);
+});
+
+function calculateBudget() {
+    let total = 0;
+    const output = document.getElementById("totalCost");
+
+    for (const input of expenses) {
+        if (!input.validity.valid) {
+            output.textContent =
+            "Please enter valid nonnegative amounts.";
+            return;
+        }
+
+        total += Math.round(Number(input.value) * 100);
+    }
+
+    output.textContent =
+    "Estimated Total: €" + (total / 100).toFixed(2);
+}
+
+document.getElementById("clearBudget")
+.addEventListener("click", function() {
+    expenses.forEach(input => input.value = "");
+    calculateBudget();
+});
+</script>
     </main>
 
     <script>
